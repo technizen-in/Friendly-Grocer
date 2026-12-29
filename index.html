@@ -4,212 +4,263 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Friendly Grocer | Your Local Grocery Store</title>
+<title>Friendly Grocer | Innisfail's Neighbourhood Grocery Store</title>
+<meta name="description" content="Discover Friendly Grocer at Goondi Hill, Innisfail. Your neighbourhood destination for everyday grocery shopping.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800;900&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
+
 <style>
 :root{
- --green:#236b3b;--dark:#17472b;--lime:#b7d94b;
- --yellow:#f6d85b;--cream:#fffbed;--ink:#26352a;
- --muted:#68756a;--white:#fff;
+ --green:#216b3b;--deep:#123c25;--lime:#c7e66b;
+ --yellow:#f8d85d;--cream:#fffbed;--ink:#26352a;
+ --muted:#718071;--light:#f4f8ee;--white:#fff;
+ --shadow:0 15px 45px rgba(20,60,30,.10);
 }
-*{box-sizing:border-box;margin:0;padding:0}
+*{margin:0;padding:0;box-sizing:border-box}
 html{scroll-behavior:smooth}
-body{font-family:'DM Sans',sans-serif;color:var(--ink);background:#fff}
+body{font-family:'DM Sans',sans-serif;color:var(--ink);background:white;overflow-x:hidden}
 a{text-decoration:none;color:inherit}
 img{width:100%;display:block;object-fit:cover}
 .container{width:min(1160px,90%);margin:auto}
-.topbar{background:var(--dark);color:white;padding:10px 5%;font-size:13px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
-header{background:#fff;position:sticky;top:0;z-index:20;box-shadow:0 3px 18px #0000000d}
-.nav{height:82px;display:flex;align-items:center;justify-content:space-between}
-.logo{display:flex;align-items:center;gap:10px;color:var(--green);font-weight:800;font-size:23px}
-.logo-mark{width:43px;height:43px;border-radius:14px;background:var(--green);color:var(--yellow);display:grid;place-items:center;font-size:25px}
-.logo small{display:block;font-size:10px;letter-spacing:2px;color:#778477;font-weight:700}
-.navlinks{display:flex;align-items:center;gap:27px;font-size:14px;font-weight:700}
+.topline{background:var(--deep);color:white;padding:9px 5%;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;font-size:12px;font-weight:600}
+header{position:sticky;top:0;background:#ffffffed;backdrop-filter:blur(14px);z-index:50;box-shadow:0 3px 22px #163c2010}
+.nav{height:82px;display:flex;justify-content:space-between;align-items:center}
+.logo{display:flex;align-items:center;gap:10px;color:var(--green);font-size:23px;font-weight:900;letter-spacing:-.8px}
+.logo-icon{width:45px;height:45px;background:var(--green);color:var(--yellow);border-radius:15px;display:grid;place-items:center;font-size:27px}
+.logo small{display:block;font-size:9px;letter-spacing:2px;color:#829083;font-weight:800}
+.navlinks{display:flex;align-items:center;gap:26px;font-size:13px;font-weight:800}
 .navlinks a:hover{color:var(--green)}
-.nav-cta{background:var(--green);color:white;padding:13px 20px;border-radius:30px}
-.menu-btn{display:none;background:none;border:0;font-size:27px;color:var(--green)}
+.nav-button{background:var(--green);color:white!important;padding:13px 21px;border-radius:30px}
+.menu{display:none;border:0;background:none;font-size:27px;color:var(--green);cursor:pointer}
 .hero{background:var(--cream);position:relative;overflow:hidden}
-.hero-grid{display:grid;grid-template-columns:1fr 1.05fr;align-items:center;gap:45px;padding:72px 0 80px}
-.eyebrow{display:inline-block;background:#e9f1dc;color:var(--green);font-size:12px;font-weight:800;letter-spacing:1.5px;padding:9px 14px;border-radius:30px;margin-bottom:20px}
+.hero:before{content:"";position:absolute;width:500px;height:500px;border-radius:50%;background:#e8f0d9;right:-180px;top:-230px}
+.hero-layout{display:grid;grid-template-columns:1fr 1.05fr;gap:55px;align-items:center;padding:68px 0 78px;position:relative}
+.pill{display:inline-flex;align-items:center;gap:8px;background:#e7f0dc;color:var(--green);border-radius:30px;padding:10px 15px;font-size:11px;letter-spacing:1.4px;font-weight:900;margin-bottom:22px}
+.pill i{width:8px;height:8px;background:#7eaf43;border-radius:50%}
 h1,h2,h3{font-family:'Playfair Display',serif}
-h1{font-size:clamp(42px,5vw,67px);line-height:1.08;color:var(--dark);margin-bottom:22px}
+h1{font-size:clamp(45px,5.5vw,73px);line-height:1.04;letter-spacing:-1.8px;color:var(--deep);margin-bottom:23px}
 h1 span{color:var(--green)}
-.hero p{font-size:17px;line-height:1.8;color:#657064;max-width:490px}
-.actions{display:flex;gap:13px;flex-wrap:wrap;margin-top:30px}
-.btn{display:inline-flex;align-items:center;justify-content:center;padding:15px 24px;border-radius:30px;font-weight:800;font-size:13px;transition:.2s}
-.btn-green{background:var(--green);color:#fff}
-.btn-green:hover{background:var(--dark);transform:translateY(-2px)}
-.btn-outline{border:1px solid #b8c6b8;color:var(--green)}
-.hero-photo{height:475px;border-radius:28px;overflow:hidden;position:relative}
-.hero-photo img{height:100%}
-.photo-note{position:absolute;bottom:20px;left:20px;background:white;border-radius:16px;padding:15px 20px;box-shadow:0 8px 30px #0002;font-weight:800;color:var(--green)}
-.photo-note small{display:block;color:var(--muted);font-weight:500;margin-top:3px}
-.highlights{background:var(--green);color:white}
-.highlight-grid{display:grid;grid-template-columns:repeat(3,1fr);padding:24px 0;gap:20px}
-.highlight{display:flex;align-items:center;justify-content:center;gap:12px;text-align:left}
-.highlight b{font-size:14px;display:block}
-.highlight span{font-size:12px;color:#d8e7d8}
-.highlight-icon{font-size:26px}
-section{padding:85px 0}
-.section-head{text-align:center;max-width:680px;margin:0 auto 42px}
-.kicker{font-size:12px;font-weight:800;letter-spacing:2px;color:var(--green);margin-bottom:12px}
-h2{font-size:clamp(31px,4vw,45px);color:var(--dark);line-height:1.2;margin-bottom:14px}
-.section-head p{color:var(--muted);line-height:1.8}
-.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:55px;align-items:center}
-.about-image{height:450px;border-radius:24px;overflow:hidden}
-.about-image img{height:100%}
-.about-copy p{color:var(--muted);line-height:1.9;margin:16px 0}
-.about-points{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:25px}
-.point{background:#f4f8ef;padding:15px;border-radius:13px;font-weight:700;font-size:14px;color:var(--green)}
-.point span{margin-right:8px}
-.categories{background:#f7f9f1}
+.hero-copy>p{font-size:16px;line-height:1.9;color:#687669;max-width:475px}
+.buttons{display:flex;gap:13px;flex-wrap:wrap;margin-top:30px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;padding:15px 23px;border-radius:30px;font-size:12px;font-weight:900;transition:.25s;border:0;cursor:pointer}
+.btn-primary{background:var(--green);color:white;box-shadow:0 8px 20px #216b3b30}
+.btn-primary:hover{background:var(--deep);transform:translateY(-3px)}
+.btn-light{border:1px solid #cad6c7;color:var(--green);background:white}
+.btn-light:hover{background:#eff5e9}
+.hero-image-wrap{position:relative}
+.hero-image{height:485px;border-radius:30px;overflow:hidden;box-shadow:var(--shadow);background:#dce8cf}
+.hero-image img{height:100%;transition:transform .8s}
+.hero-image:hover img{transform:scale(1.04)}
+.floating-note{position:absolute;left:-25px;bottom:25px;background:white;padding:17px 22px;border-radius:17px;box-shadow:var(--shadow);font-weight:900;color:var(--deep)}
+.floating-note span{display:block;font-size:11px;color:var(--muted);font-weight:500;margin-top:4px}
+.floating-icon{position:absolute;right:-18px;top:24px;background:var(--yellow);width:67px;height:67px;border-radius:22px;display:grid;place-items:center;font-size:31px;transform:rotate(8deg)}
+.stats{background:var(--green);color:white}
+.stats-grid{display:grid;grid-template-columns:repeat(3,1fr);padding:24px 0;gap:20px}
+.stat{display:flex;align-items:center;justify-content:center;gap:13px}
+.stat-icon{font-size:29px}
+.stat b{display:block;font-size:14px}
+.stat small{color:#d5e8d6;font-size:11px}
+section{padding:88px 0}
+.section-head{text-align:center;max-width:690px;margin:0 auto 45px}
+.eyebrow{font-size:11px;font-weight:900;letter-spacing:2px;color:var(--green);margin-bottom:13px}
+h2{font-size:clamp(32px,4vw,47px);line-height:1.15;color:var(--deep);margin-bottom:15px;letter-spacing:-.7px}
+.section-head p{font-size:14px;line-height:1.85;color:var(--muted)}
+.about{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:65px}
+.about-visual{position:relative}
+.about-main{height:445px;border-radius:25px;overflow:hidden;background:#e8eee0}
+.about-main img{height:100%}
+.about-sticker{position:absolute;right:-20px;bottom:24px;background:var(--yellow);border-radius:18px;padding:20px;width:160px;text-align:center;box-shadow:var(--shadow)}
+.about-sticker strong{font-family:'Playfair Display';font-size:26px;color:var(--deep)}
+.about-sticker small{display:block;font-size:11px;font-weight:700}
+.about-copy p{font-size:14px;color:var(--muted);line-height:1.95;margin:15px 0}
+.checks{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:25px}
+.check{background:#f0f6e9;padding:14px;border-radius:12px;color:var(--green);font-size:12px;font-weight:800}
+.categories{background:var(--light)}
 .category-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
-.category{background:white;border-radius:18px;overflow:hidden;box-shadow:0 7px 25px #1a48200a;transition:.25s}
-.category:hover{transform:translateY(-5px);box-shadow:0 14px 30px #1a48201a}
-.category img{height:175px}
-.category div{padding:19px}
-.category h3{font-size:20px;color:var(--dark);margin-bottom:7px}
-.category p{font-size:13px;color:var(--muted);line-height:1.6}
-.promise-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
-.promise{padding:27px;border:1px solid #e8eee5;border-radius:18px}
-.promise-icon{font-size:30px;margin-bottom:16px}
-.promise h3{font-size:21px;color:var(--dark);margin-bottom:9px}
-.promise p{font-size:14px;color:var(--muted);line-height:1.7}
-.banner{background:var(--yellow);border-radius:25px;padding:45px;display:flex;align-items:center;justify-content:space-between;gap:30px}
-.banner h2{max-width:570px;margin:0}
-.banner p{color:#665c2d;margin-top:10px;line-height:1.7}
-.gallery{background:var(--cream)}
-.gallery-grid{display:grid;grid-template-columns:1.2fr 1fr 1fr;grid-template-rows:210px 210px;gap:15px}
-.gallery-grid img{height:100%;border-radius:16px}
+.category{background:white;border-radius:19px;overflow:hidden;box-shadow:0 8px 25px #1a48200a;transition:.3s}
+.category:hover{transform:translateY(-7px);box-shadow:var(--shadow)}
+.cat-image{height:185px;overflow:hidden;background:#e8eee0}
+.cat-image img{height:100%;transition:.5s}
+.category:hover img{transform:scale(1.08)}
+.cat-copy{padding:20px}
+.cat-copy h3{font-size:20px;color:var(--deep);margin-bottom:8px}
+.cat-copy p{font-size:12px;color:var(--muted);line-height:1.7}
+.cat-link{display:inline-block;color:var(--green);font-size:11px;font-weight:900;margin-top:14px}
+.why-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.why-card{padding:30px;border:1px solid #e8eee5;border-radius:19px;transition:.25s}
+.why-card:hover{background:var(--cream);border-color:#dce8c9;transform:translateY(-4px)}
+.why-icon{width:56px;height:56px;border-radius:17px;background:#edf4e5;display:grid;place-items:center;font-size:27px;margin-bottom:19px}
+.why-card h3{font-size:21px;color:var(--deep);margin-bottom:10px}
+.why-card p{font-size:13px;line-height:1.8;color:var(--muted)}
+.feature{background:var(--cream)}
+.feature-layout{display:grid;grid-template-columns:1.05fr .95fr;gap:55px;align-items:center}
+.feature-image{height:390px;border-radius:25px;overflow:hidden}
+.feature-image img{height:100%}
+.feature-copy p{color:var(--muted);font-size:14px;line-height:1.9;margin:15px 0}
+.feature-list{display:grid;gap:13px;margin-top:23px}
+.feature-list div{display:flex;gap:12px;align-items:center;font-size:13px;font-weight:700}
+.feature-list span{width:29px;height:29px;border-radius:50%;background:#e3edcf;color:var(--green);display:grid;place-items:center}
+.gallery-grid{display:grid;grid-template-columns:1.2fr 1fr 1fr;grid-template-rows:210px 210px;gap:14px}
+.gallery-grid img{height:100%;border-radius:17px;transition:.3s}
+.gallery-grid img:hover{filter:brightness(.88)}
 .gallery-grid img:first-child{grid-row:span 2}
-.visit{background:var(--green);color:white}
-.visit-grid{display:grid;grid-template-columns:1fr 1fr;gap:45px;align-items:center}
-.visit h2{color:white}
-.visit p{color:#e0eddf;line-height:1.8;margin:15px 0}
-.visit-details{display:grid;gap:18px;margin:25px 0}
-.visit-details div{display:flex;gap:13px;align-items:flex-start}
-.visit-details b{display:block}
-.visit-details span{color:#d5e5d5;font-size:14px}
-.map{height:350px;border:0;border-radius:20px;width:100%}
-.tech{background:#f2f6e9;padding:75px 0}
-.tech-card{background:var(--dark);color:white;border-radius:25px;padding:48px;display:grid;grid-template-columns:1.3fr .7fr;gap:30px;align-items:center}
-.tech .kicker{color:var(--lime)}
+.gallery-note{text-align:center;font-size:11px;color:#899386;margin-top:14px}
+.cta-strip{background:var(--yellow);border-radius:25px;padding:45px;display:flex;justify-content:space-between;align-items:center;gap:25px}
+.cta-strip h2{margin:0;max-width:620px}
+.cta-strip p{font-size:13px;color:#6c6231;margin-top:10px}
+.contact{background:var(--deep);color:white}
+.contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:55px;align-items:center}
+.contact h2{color:white}
+.contact-copy>p{color:#d0dfd1;line-height:1.85;font-size:14px;margin:15px 0}
+.contact-details{display:grid;gap:20px;margin:28px 0}
+.contact-item{display:flex;gap:15px;align-items:center}
+.contact-icon{width:44px;height:44px;background:#ffffff18;border-radius:13px;display:grid;place-items:center;font-size:20px}
+.contact-item b{display:block;font-size:13px}
+.contact-item small{display:block;color:#d2e0d2;font-size:12px;margin-top:4px}
+.contact-item a{color:white}
+.map-wrap{height:365px;border-radius:22px;overflow:hidden;border:5px solid #ffffff1b}
+.map-wrap iframe{width:100%;height:100%;border:0}
+.tech{background:#f2f6e9}
+.tech-card{background:var(--deep);border-radius:26px;padding:48px;color:white;display:grid;grid-template-columns:1.35fr .65fr;gap:35px;align-items:center;position:relative;overflow:hidden}
+.tech-card:after{content:"✳";position:absolute;font-size:280px;color:#ffffff08;right:15%;top:-95px;pointer-events:none}
+.tech .eyebrow{color:var(--lime)}
 .tech h2{color:white}
-.tech p{color:#d5e3d5;line-height:1.8;margin:15px 0}
-.price{background:#ffffff17;border:1px solid #ffffff30;border-radius:18px;padding:25px;text-align:center}
-.price strong{font-size:35px;color:var(--yellow);display:block}
-.price small{color:#d4e2d4}
-.price del{color:#b7c8b7}
-.price .btn{margin-top:18px;width:100%;background:var(--yellow);color:var(--dark)}
-.tech-benefits{display:flex;flex-wrap:wrap;gap:10px;margin:20px 0}
-.tech-benefits span{background:#ffffff16;border:1px solid #ffffff24;padding:9px 12px;border-radius:30px;font-size:12px}
-footer{background:#102f1d;color:white;padding:35px 0 20px}
-.footer-main{display:flex;justify-content:space-between;gap:25px;flex-wrap:wrap;padding-bottom:25px}
-.footer-main p{color:#c6d4c7;font-size:13px;line-height:1.8;margin-top:10px;max-width:430px}
-.footer-links{display:flex;gap:20px;align-items:center;flex-wrap:wrap;font-size:13px}
-.footer-bottom{text-align:center;border-top:1px solid #ffffff20;padding-top:22px;color:#c1d0c2;font-size:12px;line-height:1.8}
-.footer-bottom a{color:var(--yellow);font-weight:700}
-.whatsapp{position:fixed;right:22px;bottom:22px;z-index:30;background:#25d366;color:white;width:57px;height:57px;border-radius:50%;display:grid;place-items:center;font-size:27px;box-shadow:0 5px 20px #0003}
-.popup{position:fixed;inset:0;background:#102016d9;z-index:100;display:grid;place-items:center;padding:20px}
-.popup-card{background:white;border-radius:22px;padding:35px;max-width:470px;width:100%;text-align:center}
-.popup-logo{font-size:28px;color:var(--green);font-weight:800;margin-bottom:15px}
+.tech-copy>p{color:#d2e1d2;font-size:13px;line-height:1.9;margin:15px 0}
+.benefits{display:flex;gap:9px;flex-wrap:wrap;margin:20px 0}
+.benefits span{background:#ffffff16;border:1px solid #ffffff24;border-radius:30px;padding:9px 12px;font-size:11px}
+.price-card{position:relative;z-index:1;background:#ffffff12;border:1px solid #ffffff2c;border-radius:20px;padding:26px;text-align:center}
+.price-card small{color:#d6e3d5;font-size:11px}
+.price-card strong{display:block;color:var(--yellow);font-size:42px;margin:10px 0 0}
+.price-card .discount{font-size:26px;margin-top:12px}
+.price-card .btn{width:100%;background:var(--yellow);color:var(--deep);margin-top:18px}
+footer{background:#0c2c1a;color:white;padding:36px 0 20px}
+.footer-main{display:flex;justify-content:space-between;gap:25px;flex-wrap:wrap;padding-bottom:27px}
+.footer-main p{max-width:410px;color:#b9cbb9;font-size:12px;line-height:1.8;margin-top:12px}
+.footer-links{display:flex;gap:20px;align-items:center;flex-wrap:wrap;font-size:12px}
+.footer-bottom{border-top:1px solid #ffffff20;padding-top:22px;text-align:center;color:#b9cbb9;font-size:11px;line-height:1.9}
+.footer-bottom a{color:var(--yellow);font-weight:800}
+.whatsapp{position:fixed;right:22px;bottom:22px;z-index:60;background:#20c96a;color:white;width:58px;height:58px;border-radius:50%;display:grid;place-items:center;font-size:28px;box-shadow:0 7px 25px #0003;transition:.2s}
+.whatsapp:hover{transform:scale(1.1)}
+.popup{position:fixed;inset:0;background:#0c2418dd;z-index:100;display:grid;place-items:center;padding:20px;backdrop-filter:blur(5px)}
+.popup-card{background:white;max-width:460px;width:100%;padding:36px;border-radius:24px;text-align:center;box-shadow:0 20px 80px #0004}
+.popup-brand{font-size:25px;font-weight:900;color:var(--green);margin-bottom:18px}
 .popup-card h2{font-size:29px}
-.popup-card p{color:var(--muted);line-height:1.7;font-size:14px;margin:15px 0}
-.popup-card .btn{width:100%;margin-top:10px}
-.popup-card a.more{display:block;color:var(--green);font-weight:700;font-size:13px;margin-top:17px}
-@media(max-width:850px){
- .navlinks{display:none;position:absolute;top:82px;left:0;width:100%;background:white;padding:25px;flex-direction:column;box-shadow:0 10px 20px #0001}
- .navlinks.show{display:flex}.menu-btn{display:block}
- .hero-grid,.about-grid,.visit-grid,.tech-card{grid-template-columns:1fr}
- .hero-grid{padding:50px 0}.hero-photo{height:350px}
+.popup-card p{font-size:13px;line-height:1.8;color:var(--muted);margin:15px 0}
+.popup-card .btn{width:100%;margin-top:12px}
+.popup-card .promo-link{display:block;color:var(--green);font-size:12px;font-weight:800;margin-top:17px}
+.reveal{opacity:0;transform:translateY(25px);transition:opacity .7s,transform .7s}
+.reveal.visible{opacity:1;transform:translateY(0)}
+@media(max-width:900px){
+ .navlinks{display:none;position:absolute;top:82px;left:0;width:100%;background:white;padding:25px;flex-direction:column;box-shadow:0 12px 25px #0001}
+ .navlinks.show{display:flex}.menu{display:block}
+ .hero-layout,.about,.feature-layout,.contact-grid,.tech-card{grid-template-columns:1fr}
+ .hero-layout{gap:35px;padding:50px 0}
+ .hero-image{height:370px}
  .category-grid{grid-template-columns:repeat(2,1fr)}
- .promise-grid{grid-template-columns:1fr 1fr}
- .gallery-grid{grid-template-columns:1fr 1fr;grid-template-rows:180px 180px 180px}
- .gallery-grid img:first-child{grid-row:auto}
- .banner{display:block}.banner .btn{margin-top:20px}
+ .feature-image{height:330px}
+ .tech-card{gap:25px}
 }
-@media(max-width:540px){
- .topbar{justify-content:center;text-align:center}
- .logo{font-size:19px}.logo-mark{width:38px;height:38px}
- .highlight-grid{grid-template-columns:1fr;padding:20px 0}
- .highlight{justify-content:flex-start}
+@media(max-width:600px){
+ .topline{justify-content:center;text-align:center}
+ .logo{font-size:19px}.logo-icon{width:40px;height:40px}
  section{padding:65px 0}
- .category-grid,.promise-grid{grid-template-columns:1fr}
- .category img{height:210px}
- .about-points{grid-template-columns:1fr}
- .gallery-grid{grid-template-columns:1fr 1fr;grid-template-rows:140px 140px 140px}
- .banner,.tech-card{padding:27px}
- .map{height:270px}
+ .stats-grid{grid-template-columns:1fr;gap:18px}
+ .stat{justify-content:flex-start}
+ .category-grid,.why-grid{grid-template-columns:1fr}
+ .cat-image{height:220px}
+ .checks{grid-template-columns:1fr}
+ .hero-image{height:300px}
+ .floating-note{left:10px;bottom:12px}
+ .floating-icon{right:10px}
+ .about-sticker{right:10px}
+ .gallery-grid{grid-template-columns:1fr 1fr;grid-template-rows:145px 145px 145px}
+ .gallery-grid img:first-child{grid-row:auto}
+ .cta-strip{padding:28px;display:block}
+ .cta-strip .btn{margin-top:20px}
+ .tech-card{padding:26px}
+ .map-wrap{height:280px}
+ .footer-links{margin-top:15px}
 }
 </style>
 </head>
+
 <body>
 
-<div class="topbar">
- <span>🌿 Your local neighbourhood grocery store</span>
- <span>📍 Goondi Hill, Innisfail, Queensland</span>
+<div class="topline">
+ <span>🌿 YOUR NEIGHBOURHOOD GROCERY STORE</span>
+ <span>📍 GOONDI HILL · INNISFAIL, QUEENSLAND</span>
 </div>
 
 <header>
  <div class="container nav">
   <a href="#" class="logo">
-   <span class="logo-mark">✳</span>
-   <span>Friendly Grocer<small>LOCAL SHOPPING, MADE EASY</small></span>
+   <span class="logo-icon">✳</span>
+   <span>Friendly Grocer<small>GOOD FOOD. EVERYDAY.</small></span>
   </a>
-  <button class="menu-btn" onclick="toggleMenu()" aria-label="Toggle menu">☰</button>
+  <button class="menu" onclick="toggleMenu()" aria-label="Toggle navigation">☰</button>
   <nav class="navlinks" id="navLinks">
-   <a href="#about">About</a>
-   <a href="#categories">Shop Categories</a>
-   <a href="#why-us">Why Shop Local</a>
+   <a href="#about">Our Store</a>
+   <a href="#categories">Categories</a>
+   <a href="#why">Why Shop Local</a>
    <a href="#gallery">Gallery</a>
-   <a href="#contact" class="nav-cta">Find Our Store</a>
+   <a href="#contact" class="nav-button">FIND OUR STORE ↗</a>
   </nav>
  </div>
 </header>
 
 <main>
+
 <section class="hero">
- <div class="container hero-grid">
-  <div>
-   <span class="eyebrow">HELLO, INNISFAIL!</span>
-   <h1>Your Local Stop for <span>Everyday Goodness.</span></h1>
-   <p>Welcome to Friendly Grocer. A neighbourhood grocery destination for everyday shopping, pantry essentials and the little things that make a house feel like home.</p>
-   <div class="actions">
-    <a href="#categories" class="btn btn-green">EXPLORE SHOP CATEGORIES →</a>
-    <a href="#contact" class="btn btn-outline">FIND OUR STORE</a>
+ <div class="container hero-layout">
+  <div class="hero-copy reveal">
+   <div class="pill"><i></i> YOUR LOCAL GROCERY DESTINATION</div>
+   <h1>Good Things Are Always <span>Close to Home.</span></h1>
+   <p>From everyday essentials to kitchen favourites, make your grocery shopping a little more convenient with your neighbourhood Friendly Grocer in Goondi Hill, Innisfail.</p>
+   <div class="buttons">
+    <a href="#categories" class="btn btn-primary">EXPLORE CATEGORIES <span>→</span></a>
+    <a href="#contact" class="btn btn-light">VISIT OUR STORE</a>
    </div>
   </div>
-  <div class="hero-photo">
-   <img src="https://images.unsplash.com/photo-1542838132-92c53300491e?auto=format&fit=crop&w=1200&q=85" alt="Fresh produce in a grocery store">
-   <div class="photo-note">Your neighbourhood grocery stop<small>Friendly shopping starts here</small></div>
+  <div class="hero-image-wrap reveal">
+   <div class="hero-image">
+    <img src="https://images.unsplash.com/photo-1542838132-92c53300491e?auto=format&fit=crop&w=1200&q=85"
+     alt="Colourful fresh produce at a grocery market"
+     onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1540420773420-3366772f4999?auto=format&fit=crop&w=1200&q=80'">
+   </div>
+   <div class="floating-note">SHOP LOCAL. SHOP EASY.<span>Your neighbourhood shopping stop</span></div>
+   <div class="floating-icon">🛒</div>
   </div>
  </div>
 </section>
 
-<div class="highlights">
- <div class="container highlight-grid">
-  <div class="highlight"><span class="highlight-icon">🥬</span><div><b>Everyday Essentials</b><span>For your daily shopping needs</span></div></div>
-  <div class="highlight"><span class="highlight-icon">🛒</span><div><b>Neighbourhood Convenience</b><span>Close to home in Goondi Hill</span></div></div>
-  <div class="highlight"><span class="highlight-icon">💚</span><div><b>Shop Local</b><span>Support your local community</span></div></div>
+<div class="stats">
+ <div class="container stats-grid">
+  <div class="stat"><span class="stat-icon">🥬</span><div><b>Everyday Essentials</b><small>For your household shopping</small></div></div>
+  <div class="stat"><span class="stat-icon">📍</span><div><b>Convenient Location</b><small>Palmerston Drive, Goondi Hill</small></div></div>
+  <div class="stat"><span class="stat-icon">💚</span><div><b>Shop Neighbourhood</b><small>Keep your shopping local</small></div></div>
  </div>
 </div>
 
 <section id="about">
- <div class="container about-grid">
-  <div class="about-image">
-   <img src="https://images.unsplash.com/photo-1604719312566-8912e9c8a213?auto=format&fit=crop&w=1000&q=85" alt="Grocery store shelves">
+ <div class="container about">
+  <div class="about-visual reveal">
+   <div class="about-main">
+    <img src="https://images.unsplash.com/photo-1604719312566-8912e9c8a213?auto=format&fit=crop&w=1000&q=85"
+     alt="Grocery shopping aisles and products"
+     onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1601593768795-4e9d8c9b4e9e?auto=format&fit=crop&w=1000&q=80'">
+   </div>
+   <div class="about-sticker"><strong>Local</strong><small>Shopping made convenient</small></div>
   </div>
-  <div class="about-copy">
-   <div class="kicker">A FRIENDLY LOCAL SHOP</div>
-   <h2>Everyday Shopping, Right Around the Corner.</h2>
-   <p>Friendly Grocer is located on Palmerston Drive in Goondi Hill, serving the local Innisfail community as a neighbourhood supermarket.</p>
-   <p>Whether you're picking up a few essentials or planning your household shopping, a local grocery store makes everyday errands more convenient.</p>
-   <div class="about-points">
-    <div class="point"><span>✓</span> Everyday grocery needs</div>
-    <div class="point"><span>✓</span> Convenient location</div>
-    <div class="point"><span>✓</span> Local neighbourhood store</div>
-    <div class="point"><span>✓</span> Easy to find</div>
+  <div class="about-copy reveal">
+   <div class="eyebrow">A LITTLE ABOUT US</div>
+   <h2>Your Local Store for Everyday Needs.</h2>
+   <p>Friendly Grocer is located at 35 Palmerston Drive, Goondi Hill, serving the Innisfail neighbourhood.</p>
+   <p>Whether it's a quick trip for something you've run out of or a few essentials for the week ahead, having a grocery store nearby makes everyday life easier.</p>
+   <div class="checks">
+    <div class="check">✓ Convenient neighbourhood location</div>
+    <div class="check">✓ Everyday grocery shopping</div>
+    <div class="check">✓ Close-to-home convenience</div>
+    <div class="check">✓ Supporting local shopping</div>
    </div>
   </div>
  </div>
@@ -217,149 +268,182 @@ footer{background:#102f1d;color:white;padding:35px 0 20px}
 
 <section class="categories" id="categories">
  <div class="container">
-  <div class="section-head">
-   <div class="kicker">WHAT YOU CAN SHOP FOR</div>
-   <h2>Your Everyday Shopping List</h2>
-   <p>Explore some of the common grocery categories that make up a convenient supermarket shop. Product availability may vary in store.</p>
+  <div class="section-head reveal">
+   <div class="eyebrow">EXPLORE THE EVERYDAY</div>
+   <h2>Something for Every Shopping List.</h2>
+   <p>Browse a selection of familiar supermarket categories. Actual products and availability should be confirmed with the store.</p>
   </div>
   <div class="category-grid">
-   <article class="category">
-    <img src="https://images.unsplash.com/photo-1540420773420-3366772f4999?auto=format&fit=crop&w=700&q=80" alt="Fresh vegetables">
-    <div><h3>Fresh Produce</h3><p>Fruit and vegetable inspiration for everyday meals.</p></div>
+   <article class="category reveal">
+    <div class="cat-image"><img src="https://images.unsplash.com/photo-1540420773420-3366772f4999?auto=format&fit=crop&w=700&q=80" alt="Fresh vegetables" onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1518843875459-f738682238a6?auto=format&fit=crop&w=700&q=80'"></div>
+    <div class="cat-copy"><h3>Fresh Produce</h3><p>Colourful fruit and vegetables for everyday meals.</p><span class="cat-link">FRESH FOOD INSPIRATION →</span></div>
    </article>
-   <article class="category">
-    <img src="https://images.unsplash.com/photo-1608198093002-ad4e005484df?auto=format&fit=crop&w=700&q=80" alt="Bread and bakery products">
-    <div><h3>Bakery & Bread</h3><p>Everyday bakery essentials for breakfast and beyond.</p></div>
+   <article class="category reveal">
+    <div class="cat-image"><img src="https://images.unsplash.com/photo-1608198093002-ad4e005484df?auto=format&fit=crop&w=700&q=80" alt="Fresh bakery bread" onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1509440159596-0249088772ff?auto=format&fit=crop&w=700&q=80'"></div>
+    <div class="cat-copy"><h3>Bakery & Bread</h3><p>Bakery favourites and everyday bread inspiration.</p><span class="cat-link">BAKERY FAVOURITES →</span></div>
    </article>
-   <article class="category">
-    <img src="https://images.unsplash.com/photo-1550583724-b2692b85b150?auto=format&fit=crop&w=700&q=80" alt="Milk and dairy products">
-    <div><h3>Dairy & Chilled</h3><p>Ideas for the everyday essentials in your fridge.</p></div>
+   <article class="category reveal">
+    <div class="cat-image"><img src="https://images.unsplash.com/photo-1550583724-b2692b85b150?auto=format&fit=crop&w=700&q=80" alt="Milk and dairy products" onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1563636619-e9143da7973b?auto=format&fit=crop&w=700&q=80'"></div>
+    <div class="cat-copy"><h3>Dairy & Chilled</h3><p>Everyday fridge essentials for your household.</p><span class="cat-link">EVERYDAY ESSENTIALS →</span></div>
    </article>
-   <article class="category">
-    <img src="https://images.unsplash.com/photo-1588964895597-cfccd6e2dbf9?auto=format&fit=crop&w=700&q=80" alt="Pantry grocery products">
-    <div><h3>Pantry Essentials</h3><p>Staples and ingredients for your kitchen cupboard.</p></div>
+   <article class="category reveal">
+    <div class="cat-image"><img src="https://images.unsplash.com/photo-1588964895597-cfccd6e2dbf9?auto=format&fit=crop&w=700&q=80" alt="Pantry essentials" onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1608686207856-001b95cf60ca?auto=format&fit=crop&w=700&q=80'"></div>
+    <div class="cat-copy"><h3>Pantry Staples</h3><p>Useful cupboard ingredients for home cooking.</p><span class="cat-link">KITCHEN MUST-HAVES →</span></div>
    </article>
-   <article class="category">
-    <img src="https://images.unsplash.com/photo-1576092768241-dec231879fc3?auto=format&fit=crop&w=700&q=80" alt="Tea and beverages">
-    <div><h3>Tea & Beverages</h3><p>Refreshment and drink options for daily routines.</p></div>
+   <article class="category reveal">
+    <div class="cat-image"><img src="https://images.unsplash.com/photo-1544787219-7f47ccb76574?auto=format&fit=crop&w=700&q=80" alt="Tea and beverages" onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1544145945-f90425340c7e?auto=format&fit=crop&w=700&q=80'"></div>
+    <div class="cat-copy"><h3>Drinks & Beverages</h3><p>Refreshment ideas for different moments of the day.</p><span class="cat-link">TAKE A REFRESHING LOOK →</span></div>
    </article>
-   <article class="category">
-    <img src="https://images.unsplash.com/photo-1606787366850-de6330128bfc?auto=format&fit=crop&w=700&q=80" alt="Food ingredients">
-    <div><h3>Cooking Essentials</h3><p>Useful ingredients for preparing meals at home.</p></div>
+   <article class="category reveal">
+    <div class="cat-image"><img src="https://images.unsplash.com/photo-1606787366850-de6330128bfc?auto=format&fit=crop&w=700&q=80" alt="Cooking ingredients" onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1498837167922-ddd27525d352?auto=format&fit=crop&w=700&q=80'"></div>
+    <div class="cat-copy"><h3>Cooking Essentials</h3><p>Ingredients and inspiration for your next meal.</p><span class="cat-link">GET COOKING →</span></div>
    </article>
-   <article class="category">
-    <img src="https://images.unsplash.com/photo-1608571423902-eed4a5ad8108?auto=format&fit=crop&w=700&q=80" alt="Household cleaning products">
-    <div><h3>Household Needs</h3><p>Everyday home and cleaning essentials.</p></div>
+   <article class="category reveal">
+    <div class="cat-image"><img src="https://images.unsplash.com/photo-1608571423902-eed4a5ad8108?auto=format&fit=crop&w=700&q=80" alt="Household essentials" onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1563453392212-326f5e854473?auto=format&fit=crop&w=700&q=80'"></div>
+    <div class="cat-copy"><h3>Household Needs</h3><p>Everyday essentials for a well-stocked home.</p><span class="cat-link">HOME ESSENTIALS →</span></div>
    </article>
-   <article class="category">
-    <img src="https://images.unsplash.com/photo-1601600576337-c1d8a0d1373c?auto=format&fit=crop&w=700&q=80" alt="Packaged grocery products">
-    <div><h3>Snacks & Treats</h3><p>Little additions for snack time and sharing.</p></div>
+   <article class="category reveal">
+    <div class="cat-image"><img src="https://images.unsplash.com/photo-1621939514649-280e2aa45a54?auto=format&fit=crop&w=700&q=80" alt="Snacks and packaged food" onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1621939514649-280e2aa45a54?auto=format&fit=crop&w=700&q=80'"></div>
+    <div class="cat-copy"><h3>Snacks & Treats</h3><p>Little treats and snack-time inspiration.</p><span class="cat-link">DISCOVER MORE →</span></div>
    </article>
   </div>
  </div>
 </section>
 
-<section id="why-us">
+<section id="why">
  <div class="container">
-  <div class="section-head">
-   <div class="kicker">THE LOCAL ADVANTAGE</div>
-   <h2>Why Shop at Your Neighbourhood Store?</h2>
-   <p>Everyday shopping can be simpler when the essentials are close to home.</p>
+  <div class="section-head reveal">
+   <div class="eyebrow">WHY KEEP IT LOCAL?</div>
+   <h2>Small Trips. Everyday Convenience.</h2>
+   <p>A neighbourhood supermarket is more than a place to shop. It helps make daily routines easier.</p>
   </div>
-  <div class="promise-grid">
-   <div class="promise"><div class="promise-icon">📍</div><h3>Close to Home</h3><p>A convenient Goondi Hill location for local residents and nearby households.</p></div>
-   <div class="promise"><div class="promise-icon">🛍️</div><h3>Everyday Convenience</h3><p>Pick up grocery essentials as part of your regular daily routine.</p></div>
-   <div class="promise"><div class="promise-icon">🏡</div><h3>Part of the Community</h3><p>Local stores play an important role in making neighbourhoods feel connected.</p></div>
+  <div class="why-grid">
+   <div class="why-card reveal"><div class="why-icon">📍</div><h3>Conveniently Located</h3><p>Find your grocery stop on Palmerston Drive in Goondi Hill, Innisfail.</p></div>
+   <div class="why-card reveal"><div class="why-icon">🛍️</div><h3>Everyday Shopping</h3><p>Make a quick grocery trip part of your regular household routine.</p></div>
+   <div class="why-card reveal"><div class="why-icon">🏡</div><h3>Community Matters</h3><p>Choosing local businesses helps keep neighbourhood shopping connected.</p></div>
   </div>
  </div>
 </section>
 
-<section class="gallery" id="gallery">
+<section class="feature">
+ <div class="container feature-layout">
+  <div class="feature-image reveal">
+   <img src="https://images.unsplash.com/photo-1542838132-92c53300491e?auto=format&fit=crop&w=1000&q=85" alt="Fresh produce market display">
+  </div>
+  <div class="feature-copy reveal">
+   <div class="eyebrow">MAKE SHOPPING SIMPLE</div>
+   <h2>From Your Shopping List to Your Kitchen.</h2>
+   <p>Planning meals, topping up the pantry or picking up a few forgotten essentials? A nearby grocery destination can make the everyday a little easier.</p>
+   <div class="feature-list">
+    <div><span>✓</span> Plan your household shopping</div>
+    <div><span>✓</span> Make a list of everyday essentials</div>
+    <div><span>✓</span> Find your local grocery destination</div>
+    <div><span>✓</span> Keep your shopping close to home</div>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section id="gallery">
  <div class="container">
-  <div class="section-head">
-   <div class="kicker">A LOOK AT EVERYDAY SHOPPING</div>
-   <h2>Fresh Ideas for Your Kitchen</h2>
-   <p>From colourful produce to pantry staples, discover inspiration for your next grocery run.</p>
+  <div class="section-head reveal">
+   <div class="eyebrow">FOOD, FRESHNESS & EVERYDAY LIFE</div>
+   <h2>A Little Shopping Inspiration.</h2>
+   <p>Discover colourful ingredients, kitchen favourites and ideas for your next grocery trip.</p>
   </div>
-  <div class="gallery-grid">
-   <img src="https://images.unsplash.com/photo-1542838132-92c53300491e?auto=format&fit=crop&w=900&q=85" alt="Fresh produce display">
-   <img src="https://images.unsplash.com/photo-1545601445-4d6a0a0565f0?auto=format&fit=crop&w=700&q=85" alt="Fresh grocery ingredients">
-   <img src="https://images.unsplash.com/photo-1547592180-85f173990554?auto=format&fit=crop&w=700&q=85" alt="Fresh food preparation">
-   <img src="https://images.unsplash.com/photo-1606787366850-de6330128bfc?auto=format&fit=crop&w=700&q=85" alt="Food and kitchen ingredients">
-   <img src="https://images.unsplash.com/photo-1543168256-418811576931?auto=format&fit=crop&w=700&q=85" alt="Grocery shopping basket">
+  <div class="gallery-grid reveal">
+   <img src="https://images.unsplash.com/photo-1542838132-92c53300491e?auto=format&fit=crop&w=900&q=85" alt="Fresh produce">
+   <img src="https://images.unsplash.com/photo-1509440159596-0249088772ff?auto=format&fit=crop&w=700&q=80" alt="Fresh bread">
+   <img src="https://images.unsplash.com/photo-1498837167922-ddd27525d352?auto=format&fit=crop&w=700&q=80" alt="Food ingredients">
+   <img src="https://images.unsplash.com/photo-1540420773420-3366772f4999?auto=format&fit=crop&w=700&q=80" alt="Vegetables">
+   <img src="https://images.unsplash.com/photo-1547592180-85f173990554?auto=format&fit=crop&w=700&q=80" alt="Fresh food">
   </div>
-  <p style="text-align:center;color:#7b8577;font-size:12px;margin-top:15px">Illustrative stock photography. Images do not represent confirmed store interiors or products.</p>
+  <p class="gallery-note">Images are illustrative stock photography and may not depict the actual store or its inventory.</p>
  </div>
 </section>
 
 <section>
  <div class="container">
-  <div class="banner">
+  <div class="cta-strip reveal">
    <div>
-    <div class="kicker">MAKE YOUR NEXT SHOPPING TRIP LOCAL</div>
-    <h2>Your Neighbourhood Grocery Store Awaits.</h2>
-    <p>Find Friendly Grocer at Palmerston Drive, Goondi Hill, Innisfail.</p>
+    <div class="eyebrow">YOUR LOCAL SHOPPING STOP</div>
+    <h2>Next Time You're Nearby, Shop Local.</h2>
+    <p>Find Friendly Grocer at 35 Palmerston Drive, Goondi Hill.</p>
    </div>
-   <a href="#contact" class="btn btn-green">GET DIRECTIONS →</a>
+   <a href="#contact" class="btn btn-primary">GET DIRECTIONS ↗</a>
   </div>
  </div>
 </section>
 
-<section class="visit" id="contact">
- <div class="container visit-grid">
-  <div>
-   <div class="kicker" style="color:var(--yellow)">COME SAY HELLO</div>
-   <h2>Find Friendly Grocer</h2>
-   <p>Planning a visit? Find the store in Goondi Hill, Innisfail, Queensland.</p>
-   <div class="visit-details">
-    <div><span>📍</span><div><b>Store Address</b><span>35 Palmerston Dr, Goondi Hill QLD 4860, Australia</span></div></div>
-    <div><span>📞</span><div><b>Phone</b><span><a href="tel:+61468433705">0468 433 705</a></span></div></div>
-    <div><span>📘</span><div><b>Facebook</b><span><a href="https://www.facebook.com/p/Friendly-Grocer-Innisfail-61584602481726/" target="_blank" rel="noopener">Visit Friendly Grocer on Facebook</a></span></div></div>
+<section class="contact" id="contact">
+ <div class="container contact-grid">
+  <div class="contact-copy reveal">
+   <div class="eyebrow" style="color:var(--lime)">COME FIND US</div>
+   <h2>Your Friendly Neighbourhood Store.</h2>
+   <p>Planning a visit? Find Friendly Grocer in Goondi Hill, Innisfail, Queensland.</p>
+   <div class="contact-details">
+    <div class="contact-item">
+     <div class="contact-icon">📍</div>
+     <div><b>Visit Our Store</b><small>35 Palmerston Dr, Goondi Hill QLD 4860, Australia</small></div>
+    </div>
+    <div class="contact-item">
+     <div class="contact-icon">📞</div>
+     <div><b>Give Us a Call</b><small><a href="tel:+61468433705">0468 433 705</a></small></div>
+    </div>
+    <div class="contact-item">
+     <div class="contact-icon">📘</div>
+     <div><b>Connect on Facebook</b><small><a href="https://www.facebook.com/p/Friendly-Grocer-Innisfail-61584602481726/" target="_blank" rel="noopener">Friendly Grocer Innisfail →</a></small></div>
+    </div>
    </div>
-   <a class="btn" style="background:var(--yellow);color:var(--dark)" href="https://www.google.com/maps/search/?api=1&query=Friendly+Grocer+35+Palmerston+Dr+Goondi+Hill+QLD+4860" target="_blank" rel="noopener">OPEN GOOGLE MAPS →</a>
+   <a href="https://www.google.com/maps/place/Friendly+Grocer+Innisfail/@-17.525228,146.0137203,17z" target="_blank" rel="noopener" class="btn" style="background:var(--yellow);color:var(--deep)">OPEN GOOGLE MAPS ↗</a>
   </div>
-  <iframe class="map" title="Map showing Friendly Grocer location" src="https://www.google.com/maps?q=Friendly%20Grocer%2C%2035%20Palmerston%20Dr%2C%20Goondi%20Hill%20QLD%204860&output=embed" loading="lazy" allowfullscreen></iframe>
+  <div class="map-wrap reveal">
+   <iframe title="Friendly Grocer location map" src="https://maps.google.com/maps?q=-17.525228,146.0137203&z=16&output=embed" loading="lazy" allowfullscreen></iframe>
+  </div>
  </div>
 </section>
 
 <section class="tech">
  <div class="container">
-  <div class="tech-card">
-   <div>
-    <div class="kicker">A WEBSITE BY TECHNIZEN SOLUTIONS</div>
+  <div class="tech-card reveal">
+   <div class="tech-copy">
+    <div class="eyebrow">BUILT BY TECHNIZEN SOLUTIONS</div>
     <h2>LOVE THIS WEBSITE?</h2>
     <h2 style="font-family:'DM Sans';font-size:25px">We Can Build A Similar Or Even Better Website For Your Business.</h2>
-    <p>Give your business a professional online presence with a custom website and domain such as <b>yourbusiness.com.au</b>.</p>
-    <div class="tech-benefits">
+    <p>Give your business a professional online presence with your own custom domain, such as <b>yourbusiness.com.au</b>.</p>
+    <div class="benefits">
      <span>✓ Build your brand</span><span>✓ 24/7 online presence</span>
      <span>✓ More enquiries</span><span>✓ Booking management</span>
-     <span>✓ Search visibility</span><span>✓ Mobile-friendly design</span>
+     <span>✓ Organic visibility</span><span>✓ Mobile-friendly design</span>
     </div>
-    <p>Showcase your products and services, build customer confidence and help people discover your business online.</p>
-    <div class="actions">
-     <a class="btn btn-green" href="https://wa.me/61342361236" target="_blank" rel="noopener">BUILD MY WEBSITE</a>
-     <a class="btn btn-outline" href="https://technizen.com.au/promo" target="_blank" rel="noopener">BROWSE OTHER TEMPLATES</a>
+    <p>Showcase your products and services, increase brand awareness and make it easier for customers to discover your business online.</p>
+    <div class="buttons">
+     <a href="https://wa.me/61342361236" target="_blank" rel="noopener" class="btn btn-primary">BUILD MY WEBSITE ↗</a>
+     <a href="https://technizen.com.au/promo" target="_blank" rel="noopener" class="btn btn-light">BROWSE OTHER TEMPLATES</a>
     </div>
    </div>
-   <div class="price">
+   <div class="price-card">
     <small>YOUR BUSINESS WEBSITE</small>
     <strong>A$299</strong>
     <small>Starting price · First year</small>
-    <p><del>Standard renewal</del></p>
-    <strong style="font-size:25px">60% OFF</strong>
-    <small>Renewal offer</small>
-    <a class="btn" href="https://technizen.com.au/pay299" target="_blank" rel="noopener">Get this template</a>
+    <strong class="discount">60% OFF</strong>
+    <small>On renewal</small>
+    <a href="https://technizen.com.au/pay299" target="_blank" rel="noopener" class="btn">Get this template ↗</a>
    </div>
   </div>
  </div>
 </section>
+
 </main>
 
 <footer>
  <div class="container">
   <div class="footer-main">
    <div>
-    <div class="logo" style="color:white"><span class="logo-mark">✳</span><span>Friendly Grocer<small style="color:#b8c9b9">GOONDI HILL · INNISFAIL</small></span></div>
+    <div class="logo" style="color:white">
+     <span class="logo-icon">✳</span>
+     <span>Friendly Grocer<small style="color:#b9cbb9">GOONDI HILL · INNISFAIL</small></span>
+    </div>
     <p>Your neighbourhood grocery store concept in Goondi Hill, Innisfail, Queensland.</p>
    </div>
    <div class="footer-links">
@@ -382,13 +466,13 @@ footer{background:#102f1d;color:white;padding:35px 0 20px}
 
 <div class="popup" id="techPopup">
  <div class="popup-card">
-  <div class="popup-logo">✳ Technizen Solutions</div>
-  <h2>Welcome to this Website Concept!</h2>
+  <div class="popup-brand">✳ Technizen Solutions</div>
+  <h2>Welcome to This Website Concept!</h2>
   <p>This sample website concept has been designed and developed by Technizen Solutions.</p>
-  <p>All rights to this sample website concept are reserved by Technizen Solutions. Interested in a website for your own business?</p>
+  <p>All rights to this sample website concept are reserved by Technizen Solutions.</p>
   <p><b>Website:</b> technizen.com.au<br><b>WhatsApp:</b> +61 3 4236 1236</p>
-  <a class="btn btn-green" href="#" onclick="closePopup();return false">CONTINUE TO WEBSITE</a>
-  <a class="more" href="https://technizen.com.au/promo" target="_blank" rel="noopener">Explore website packages →</a>
+  <a href="#" class="btn btn-primary" onclick="closePopup();return false">CONTINUE TO WEBSITE</a>
+  <a class="promo-link" href="https://technizen.com.au/promo" target="_blank" rel="noopener">Explore website packages →</a>
  </div>
 </div>
 
@@ -396,8 +480,8 @@ footer{background:#102f1d;color:white;padding:35px 0 20px}
 function toggleMenu(){
  document.getElementById('navLinks').classList.toggle('show');
 }
-document.querySelectorAll('.navlinks a').forEach(function(link){
- link.addEventListener('click',function(){
+document.querySelectorAll('.navlinks a').forEach(function(a){
+ a.addEventListener('click',function(){
   document.getElementById('navLinks').classList.remove('show');
  });
 });
@@ -407,6 +491,15 @@ function closePopup(){
 document.getElementById('techPopup').addEventListener('click',function(e){
  if(e.target===this)closePopup();
 });
+const observer=new IntersectionObserver(entries=>{
+ entries.forEach(entry=>{
+  if(entry.isIntersecting){
+   entry.target.classList.add('visible');
+   observer.unobserve(entry.target);
+  }
+ });
+},{threshold:.12});
+document.querySelectorAll('.reveal').forEach(el=>observer.observe(el));
 </script>
 </body>
 </html>
